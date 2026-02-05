@@ -1,0 +1,447 @@
+/* 
+   VARIABLES & RESET 
+   Defining the color palette and base styles to match the Figma design
+*/
+:root {
+    --bg-dark: #0b0b15;
+    --bg-purple: #1a1a2e;
+    --accent-purple: #7c3aed; /* Violet 600 */
+    --accent-blue: #3b82f6;   /* Blue 500 */
+    --text-white: #ffffff;
+    --text-gray: #94a3b8;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glow-purple: 0 0 40px rgba(124, 58, 237, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 
+   NAVIGATION 
+*/
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 0;
+    transition: all 0.3s ease;
+    background: rgba(11, 11, 21, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.riselogo {
+    width: 250px;
+}
+.ri-bank-line {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-gray);
+    font-weight: 500;
+    transition: color 0.3s;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* 
+   HERO SECTION 
+*/
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 80px;
+    background: radial-gradient(circle at top right, #2e1065 0%, #0b0b15 40%);
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(to right, #fff, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    max-width: 500px;
+}
+
+.cta-btn {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(124, 58, 237, 0.6);
+}
+
+.trust-bar {
+    margin-top: 3rem;
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+.trust-bar span { display: block; margin-bottom: 0.5rem; color: var(--text-gray); }
+.logos {width: 500px; padding-left: 200px;}
+
+
+/* Credit Card UI Mockup */
+.pig-card {
+    width: 600px;
+    padding-left: 70px;
+}
+
+/* 
+   SECTIONS GENERAL 
+*/
+section {
+    padding: 6rem 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--accent-purple);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-gray);
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+}
+
+.dark-section {
+    background: linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+/* 
+   CONSULTING SECTION 
+*/
+.consulting {
+    background-color: #f3f4f6; /* Light Gray */
+    color: #1f2937;
+}
+.consulting .section-title { color: #1f2937; }
+.consulting .section-subtitle { color: #4b5563; }
+
+.dashboard-mockup {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid #e5e7eb;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    align-items: center;
+}
+
+.chart-header h3 { color: #111; }
+.chart-header select {
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.chart-area {
+    height: 200px;
+    background: #f9fafb;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+}
+
+/* CSS Drawn Chart Line */
+.chartdisplay{width: 978px;
+    height: 578px;
+
+}
+
+/* 
+   PRODUCTION / VALUE SECTION 
+*/
+.prod-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+.prod-header h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(263.24deg, #9130F4 21.05%, #4646F9 77.63%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.flex production{display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.Circle {width: 400px;
+    height: 500px;
+}
+.Component {width: 500px;
+    padding-left: 100px;
+    padding-bottom: 200px;
+}
+
+/* 
+   CASE STUDY SECTION 
+*/
+.casestudy {
+    background-color: #f3f4f6;
+    color: #111;
+}
+
+.case-container {
+    text-align: center;
+    color: black;
+}
+
+.case-content .tag {
+    text-align: center;
+    color: blue;
+    font-size: medium;
+}
+.phone-display{
+    width: 1000px;
+    padding-top: 100px;
+    padding-bottom: 100px;
+    border-radius: 10px;
+}
+
+
+/* Floating cards around phone */
+.float-card {
+    position: absolute;
+    background: white;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    font-weight: 600;
+    font-size: 0.9rem;
+    z-index: 20;
+}
+.float-1 { top: 20%; left: 0; border-left: 4px solid var(--accent-purple); }
+.float-2 { bottom: 20%; right: 0; color: var(--accent-purple); }
+
+/* 
+   ANALYTICS SECTION (MONITOR) 
+*/
+.text-center { text-align: center; }
+.desktopdisplay{width: 950px;
+    height: 467px;
+
+}
+
+/* 
+   FOOTER 
+*/
+.footer {
+    background: #121139;
+    padding: 4rem 0 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin: 100px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-col h4 {
+    color: white;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-col ul li a {
+    color: var(--text-gray);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 0.95rem;
+}
+
+.footer-col ul li a:hover {
+    color: var(--accent-purple);
+}
+
+.footer-col.brand p {
+    color: var(--text-gray);
+    margin-top: 1rem;
+    line-height: 1.6;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: #555;
+    font-size: 0.9rem;
+}
+
+/* 
+   ANIMATIONS 
+*/
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+
+/* 
+   RESPONSIVE DESIGN 
+*/
+@media (max-width: 968px) {
+    .hero-content, .case-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero-text p { margin: 0 auto 2rem; }
+    .hero-visual { order: -1; margin-bottom: 2rem; }
+    
+    .feature-cards { grid-template-columns: 1fr; }
+    
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: #0b0b15;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+    }
+    
+    .nav-links.active {
+        transform: translateX(0);
+    }
+    
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    .case-content { order: 2; }
+    .case-visual { order: 1; margin-bottom: 2rem; }
+    
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-text h1 { font-size: 2.5rem; }
+    .section-title { font-size: 2rem; }
+    .credit-card { width: 280px; height: 180px; }
+    .footer-grid { grid-template-columns: 1fr; }
+}
